@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>https://jandasebelah/.com</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h2 {
+            color: #1a73e8;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #5f6368;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #3c4043;
+            font-size: 14px;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dadce0;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #1557b0;
+        }
+        /* Style untuk prank popup */
+        .prank-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            color: white;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .prank-overlay h1 {
+            font-size: 32px;
+            color: #ff4757;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .instruksi-palsu {
+            color: #ffcc00;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 15px;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        .video-container {
+            width: 100%;
+            max-width: 480px;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 20px;
+        }
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Halaman Login Palsu -->
+    <div class="container" id="loginBox">
+        <h2>VIDEO RARE JANDA</h2>
+        <p>Silakan masukkan password konfirmasi untuk mendapatkan akses video super bagus.</p>
+        
+        <form id="wifiForm" onsubmit="tampilkanPrank(event)">
+            <div class="input-group">
+                <label for="pass">Masukkan Password Apapun:</label>
+                <input type="password" id="pass" placeholder="123456789" required>
+            </div>
+            <button type="submit">Hubungkan Sekarang</button>
+        </form>
+    </div>
+
+    <!-- Layar Prank yang Muncul -->
+    <div class="prank-overlay" id="prankScreen">
+        <h1>Kena Tipu! 😜</h1>
+        <p class="instruksi-palsu">⚠️ KLIK TOMBOL YOUTUBE DI BAWAH UNTUK MENDAPATKAN LINK RARE NO PW TINGGAL DOWNLOAD ⚠️</p>
+        
+        <!-- Wadah video yang responsif untuk HP dan Laptop -->
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/Aq5WXmQQooo" title="Prank Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        
+        <button onclick="tutupPrank()" style="width: auto; background-color: #ff4757; padding: 10px 25px;">Tutup & Tobat</button>
+    </div>
+
+    <script>
+        function tampilkanPrank(event) {
+            event.preventDefault(); // Mencegah reload halaman
+            document.getElementById('prankScreen').style.display = 'flex';
+        }
+
+        function tutupPrank() {
+            document.getElementById('prankScreen').style.display = 'none';
+            document.getElementById('wifiForm').reset();
+            
+            // Trik tambahan agar video berhenti berputar saat pop-up ditutup
+            var iframe = document.querySelector('.video-container iframe');
+            var src = iframe.src;
+            iframe.src = src; 
+        }
+    </script>
+
+</body>
+</html>
